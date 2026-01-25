@@ -199,7 +199,7 @@ struct ModTimer {
 }
 
 
-空 调试输出(日期时间型 v) {
+空 调试输出_日期时间型(日期时间型 v) {
 
 	标准输出("*[%d年%02d月%02d日%02d时%02d分%02d秒]\n" ,
 	       v->年份 + 1900,
@@ -210,14 +210,23 @@ struct ModTimer {
 	       v->秒);
 }
 
-void 调试输出_int(int v) {
-    printf("%d", v);
+void 调试输出_整数型(int v) {
+    printf("%d\n", v);
 }
 
-void 调试输出_double(double v) {
-    printf("%.15g", v);
+void 调试输出_双精度小数型(double v) {
+    printf("%.15g\n", v);
 }
 
-void 调试输出_str(char *v) {
-    printf("%s", v);
+void 调试输出_文本型(char *v) {
+    printf("%s\n", v);
 }
+
+
+#define 调试输出(v) _Generic((v), \
+    整数型: 调试输出_整数型, \
+    双精度小数型: 调试输出_双精度小数型, \
+    日期时间型: 调试输出_日期时间型, \
+    文本型: 调试输出_文本型 \
+)(v)
+

@@ -19,30 +19,30 @@ chcp 65001 >nul
 if "%make_type%"=="MD" (
     echo MD/Release 模式
 	::动态编译64位编译命令
-	cl /nologo /W3 /O2 /MD /Fo:%make_outfile%_MD.obj /Fe:%make_outfile%_MD.exe /utf-8 %make_infile%  /link 
+	cl /std:c11 /nologo /W3 /O2 /MD /Fo:%make_outfile%_MD.obj /Fe:%make_outfile%_MD.exe /utf-8 %make_infile%  /link 
 
 )
 if "%make_type%"=="MDd" (
 	echo MD/Debug 模式
 	::动态编译64位调试命令
-	cl /nologo /W3 /Zi /MDd /Fo:%make_outfile%_MDd.obj /Fe:%make_outfile%_MDd.exe /utf-8 %make_infile%  /link 
+	cl /std:c11 /nologo /W3 /Zi /MDd /Fo:%make_outfile%_MDd.obj /Fe:%make_outfile%_MDd.exe /utf-8 %make_infile%  /link 
 
 )
 if "%make_type%"=="MT" (
     echo MT/Release 模式
 	::静态编译64位编译命令
-	cl /nologo /W3 /O2 /MT /Fo:%make_outfile%_MT.obj /Fe:%make_outfile%_MT.exe /utf-8 %make_infile%  /link 
+	cl /std:c11 /nologo /W3 /O2 /MT /Fo:%make_outfile%_MT.obj /Fe:%make_outfile%_MT.exe /utf-8 %make_infile%  /link 
 
 )
 if "%make_type%"=="MTd" (
     echo MT/Debug 模式
 	::静态编译64位调试命令
-	cl /nologo /W3 /Zi /MTd /Fo:%make_outfile%_MTd.obj /Fe:%make_outfile%_MTd.exe /utf-8 %make_infile%  /link 
+	cl /std:c11 /nologo /W3 /Zi /MTd /Fo:%make_outfile%_MTd.obj /Fe:%make_outfile%_MTd.exe /utf-8 %make_infile%  /link 
 )
 
 if "%make_type%"=="" (
     echo 普通构建调试模式
-	cl /nologo /W3 /Zi /MDd /Fe:%make_outfile%.exe /utf-8 %make_infile%  /link 
+	cl /std:c11 /nologo /W3 /Zi /MDd /Fe:%make_outfile%.exe /utf-8 %make_infile%  /link 
 )
 
 
