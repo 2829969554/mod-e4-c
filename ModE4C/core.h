@@ -223,10 +223,24 @@ void 调试输出_文本型(char *v) {
 }
 
 
-#define 调试输出(v) _Generic((v), \
+#define 调试输出_选择(v) _Generic((v), \
     整数型: 调试输出_整数型, \
     双精度小数型: 调试输出_双精度小数型, \
     日期时间型: 调试输出_日期时间型, \
     文本型: 调试输出_文本型 \
 )(v)
+
+
+
+// ---- 支持最多5个参数 ----
+#define 调试输出(...) 调试输出_IMPL(__VA_ARGS__, 5,4,3,2,1,0)(__VA_ARGS__)
+
+#define 调试输出_IMPL(_1,_2,_3,_4,_5,N,...) 调试输出_##N
+
+#define 调试输出_1(a)           do{ 调试输出_选择(a); printf("\n"); }while(0)
+#define 调试输出_2(a,b)         do{ 调试输出_选择(a); printf(" "); 调试输出_选择(b); printf("\n"); }while(0)
+#define 调试输出_3(a,b,c)       do{ 调试输出_选择(a); printf(" "); 调试输出_选择(b); printf(" "); 调试输出_选择(c); printf("\n"); }while(0)
+#define 调试输出_4(a,b,c,d)     do{ 调试输出_选择(a); printf(" "); 调试输出_选择(b); printf(" "); 调试输出_选择(c); printf(" "); 调试输出_选择(d); printf("\n"); }while(0)
+#define 调试输出_5(a,b,c,d,e)   do{ 调试输出_选择(a); printf(" "); 调试输出_选择(b); printf(" "); 调试输出_选择(c); printf(" "); 调试输出_选择(d); printf(" "); 调试输出_选择(e); printf("\n"); }while(0)
+
 
