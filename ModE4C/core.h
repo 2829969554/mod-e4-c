@@ -10,6 +10,22 @@
 #define 真  1
 #define 假  0
 
+typedef enum {
+    false = 0,
+    true  = 1
+} bool;
+
+struct ModTimer {
+    int tm_sec;   // 秒 [0, 60]
+    int tm_min;   // 分 [0, 59]
+    int tm_hour;  // 时 [0, 23]
+    int tm_mday;  // 日 [1, 31]
+    int tm_mon;   // 月 [0, 11] ！！从0开始
+    int tm_year;  // 年 - 1900
+    int tm_wday;  // 星期 [0, 6]
+    int tm_yday;  // 一年中的第几天
+    int tm_isdst; // 夏令时
+};
 
 /* 流程控制 */
 #define 如果     if
@@ -32,18 +48,176 @@
 #define 判断循环尾() }
 
 /* 类型 */
+
 #define 整数型   int
-#define 文本型   char
-#define 双精度小数型   float
+#define 短整数型   short
+#define 长整数型   long
+#define 文本型   char *
+#define 字节型   char 
+#define 字节集   unsigned char *
+#define 小数型   float
+#define 双精度小数型   double
+#define 长双精度小数型   long double
 #define 空   void
+#define 无符号型 unsigned
+#define 逻辑型  bool
+
+#define 日期时间型  struct ModTimer *
+#define 日期时间  struct ModTimer
+#define 秒  tm_sec
+#define 分钟  tm_min
+#define 小时  tm_hour
+#define 日  tm_mday
+#define 月份  tm_mon
+#define 年份 tm_year
+#define 星期  tm_wday
+#define 天数 tm_yday
+#define 夏令时 tm_isdst
+
 
 /* 修饰符 */
 #define 常量     const
 #define 静态     static
 #define 结构体   struct
+#define 类   class
 
-
+#define 换行符   "\n"
 
 
 #define 标准输出 printf
 #define __启动子程序 main(int argc, char const *argv[])
+
+
+整数型 取年份(日期时间型 thistime){
+	return thistime->年份;
+}
+整数型 取月份(日期时间型 thistime){
+	return thistime->月份;
+}
+整数型 取日(日期时间型 thistime){
+	return thistime->日;
+}
+整数型 取小时(日期时间型 thistime){
+	return thistime->小时;
+}
+整数型 取分钟(日期时间型 thistime){
+	return thistime->分钟;
+}
+整数型 取秒(日期时间型 thistime){
+	return thistime->秒;
+}
+整数型 到时间戳(日期时间型 thistime){
+    struct tm t;
+    t.tm_sec   = thistime->tm_sec;
+    t.tm_min   = thistime->tm_min;
+    t.tm_hour  = thistime->tm_hour;
+    t.tm_mday  = thistime->tm_mday;
+    t.tm_mon   = thistime->tm_mon;
+    t.tm_year  = thistime->tm_year;
+    t.tm_isdst = thistime->tm_isdst;
+
+    return (int)mktime(&t);  // 返回 10 位时间戳（秒）
+}
+
+
+/*
+ * 支持：
+ *  2026年01月25日20时52分54秒
+ *  2026-01-25 20:52:54
+ *  2026/01/2520:52:54
+ *  2026/01/25/20:52:54
+ *  2026/01/25T20:52:54
+ */
+日期时间型 到时间(const char *str)
+{
+	struct ModTimer *mt = malloc(sizeof(struct ModTimer));
+    int v[6] = {0};
+    int idx = 0;
+
+    while (*str && idx < 6) {
+        if (isdigit((unsigned char)*str)) {
+            int num = 0;
+            while (isdigit((unsigned char)*str)) {
+                num = num * 10 + (*str - '0');
+                str++;
+            }
+            v[idx++] = num;
+        } else {
+            str++;
+        }
+    }
+
+    if (idx != 6)
+        return mt;
+
+    int year = v[0];
+    int mon  = v[1];
+    int day  = v[2];
+    int hour = v[3];
+    int min  = v[4];
+    int sec  = v[5];
+
+    mt->tm_year = year - 1900;
+    mt->tm_mon  = mon - 1;
+    mt->tm_mday = day;
+    mt->tm_hour = hour;
+    mt->tm_min  = min;
+    mt->tm_sec  = sec;
+
+    mt->tm_isdst = -1;
+    mt->tm_wday  = 0;
+    mt->tm_yday  = 0;
+
+    return mt;
+
+}
+
+
+文本型 到文本(日期时间型 v){
+    if (!v) return NULL;
+
+    文本型 buf = (文本型)malloc(32);
+    if (!buf) return NULL;
+
+    snprintf(buf, 32, "%04d-%02d-%02d %02d:%02d:%02d",
+             v->tm_year + 1900,
+             v->tm_mon + 1,
+             v->tm_mday,
+             v->tm_hour,
+             v->tm_min,
+             v->tm_sec);
+
+    return buf;
+}
+
+整数型 取现行时间戳(){
+	return (int)time(NULL);
+}
+日期时间型 取现行时间(){
+	time_t now = time(NULL);
+	return (日期时间型)localtime(&now);
+}
+
+
+空 调试输出(日期时间型 v) {
+
+	标准输出("*[%d年%02d月%02d日%02d时%02d分%02d秒]\n" ,
+	       v->年份 + 1900,
+	       v->月份 + 1,
+	       v->日,
+	       v->小时,
+	       v->分钟,
+	       v->秒);
+}
+
+void 调试输出_int(int v) {
+    printf("%d", v);
+}
+
+void 调试输出_double(double v) {
+    printf("%.15g", v);
+}
+
+void 调试输出_str(char *v) {
+    printf("%s", v);
+}
