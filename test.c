@@ -1,13 +1,25 @@
 #define _CRT_SECURE_NO_WARNINGS
-#include <stdio.h>
-#include <stdlib.h>
-#include <time.h>
-#include <ctype.h>
 #include "ModE4C/core.h"
+
+空类型 调试例程();
 
 整数型 __启动子程序
 {
 	/* code */
+	文本型 txt="ABCDEABCDE";
+	字节集 txtrow=到字节集(txt);
+	逻辑型 boolean = 真;
+	调试输出("逻辑型",boolean);
+	调试输出("文本型",txt,"字节集",txtrow);
+	txt = "易语言C语言";
+	txtrow=到字节集(txt);
+	调试输出("文本型",txt,"字节集",txtrow);
+	调试输出(到字节集("汉化C语言12580"));
+	调试例程();
+	返回(0);
+}
+
+空类型 调试例程(){
 	如果(1==2){
 		printf("如果:%s\n","相同");
 	}否则{
@@ -72,10 +84,11 @@
 	
 	调试输出("我的时间：");
 	调试输出("t",time测试);
-	调试输出(1,2,3,4,5);
+	调试输出(1,2,3,4,5,6,7,8,9,10);
 	标准输出("到文本(): %s\n",到文本(time测试));
 	标准输出("变量 time测试 到时间戳(): %d\n",到时间戳(time测试));
 
-
-	返回(0);
 }
+
+
+
