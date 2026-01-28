@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <string.h>
 
+
 #pragma once
 #ifndef CHINESE_KEYWORD_H
 #define CHINESE_KEYWORD_H
@@ -77,7 +78,7 @@ typedef unsigned char 字节集数组[];
 #define 空类型   void
 #define 无符号型 unsigned
 #define 逻辑型  bool
-#define 枚举 enum
+#define 枚举型 enum
 #define 自定义数据类型 struct
 #define 日期时间型  struct ModTimer *
 #define 日期时间  struct ModTimer
@@ -105,6 +106,48 @@ typedef unsigned char 字节集数组[];
 #define 标准输出 printf
 #define __启动子程序 main(int argc, char const *argv[])
 
+#if defined(__GNUC__)
+/*GCC下不能有自定义的逻辑型*/
+#define 取变量类型(x) _Generic((x), \
+    整数型: "整数型(int)", \
+    短整数型: "短整数型(short)", \
+    长整数型: "长整数型(long)", \
+    扩展长整数型: "扩展长整数型(long long)", \
+    无符号型 整数型: "无符号整数型(unsigned int)", \
+    无符号型 短整数型: "无符号短整数型(unsigned short)", \
+    无符号型 长整数型: "无符号长整数型(unsigned long)", \
+    无符号型 扩展长整数型: "无符号扩展长整数型(unsigned long long)", \
+    单精度小数型: "单精度小数型(float)", \
+    双精度小数型: "双精度小数型(double)", \
+    扩展精度小数型: "扩展精度小数型(long double)", \
+    文本型: "文本型(string)", \
+    日期时间型: "文本型(string)", \
+    字节集: "字节集(Bin)", \
+    字节型: "字节型(char)", \
+    default: "unknown")
+
+#elif defined(_MSC_VER)
+
+#define 取变量类型(x) _Generic((x), \
+    逻辑型: "逻辑型(bool)", \
+    整数型: "整数型(int)", \
+    短整数型: "短整数型(short)", \
+    长整数型: "长整数型(long)", \
+    扩展长整数型: "扩展长整数型(long long)", \
+    无符号型 整数型: "无符号整数型(unsigned int)", \
+    无符号型 短整数型: "无符号短整数型(unsigned short)", \
+    无符号型 长整数型: "无符号长整数型(unsigned long)", \
+    无符号型 扩展长整数型: "无符号扩展长整数型(unsigned long long)", \
+    单精度小数型: "单精度小数型(float)", \
+    双精度小数型: "双精度小数型(double)", \
+    扩展精度小数型: "扩展精度小数型(long double)", \
+    文本型: "文本型(string)", \
+    日期时间型: "文本型(string)", \
+    字节集: "字节集(Bin)", \
+    字节型: "字节型(char)", \
+    default: "unknown")
+
+#endif
 
 /*
 *内部引用自定义文件
@@ -116,6 +159,8 @@ typedef unsigned char 字节集数组[];
 字节集 到字节集(文本型 v){
     返回((字节集指针)v);
 }
+
+
 
 
 
